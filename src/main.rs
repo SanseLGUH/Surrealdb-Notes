@@ -34,8 +34,8 @@ async fn main() -> surrealdb::Result<()> {
 
     // Create a record.
 
-    let create_person: Option<PersonRecord> = db
-        .create("person").content(Person { name: "Tyson".to_string(), age: 32 }).await?;
+    // let create_person: Option<PersonRecord> = db
+    //     .create("person").content(Person { name: "Tyson".to_string(), age: 32 }).await?;
 
 
 
@@ -52,9 +52,15 @@ async fn main() -> surrealdb::Result<()> {
     // println!("{:?}", update_person);
 
 
-    let peoples: Vec<PersonRecord> = db.select("person").await?;
+    // let peoples: Vec<PersonRecord> = db.select("person").await?;
 
-    // let peoples: Vec<PersonRecord> = db.query("SELECT * FROM person LIMIT 10").await?;
+    // let mut raw_peoples = db.query("SELECT * FROM type::record('person', $id) LIMIT 10")
+    //     .bind(("id", "0vjy6h7d7armyuxv74tz")).await?; find exact person
+
+    // let mut raw_peoples = db.query("SELECT * FROM person WHERE string::contains(string::lowercase(name), string::lowercase($name))")
+    //     .bind(("name", "tyson")).await?;
+
+    let peoples: Vec<PersonRecord> = raw_peoples.take(0)?;
 
     for person in peoples {
         println!("{:?} | age: {} | id: {:?}", person.name, person.age, person.id);
