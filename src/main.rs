@@ -43,6 +43,11 @@ async fn main() -> surrealdb::Result<()> {
 
     // let deleted_person: Option<PersonRecord> = db.delete(("person", "9himk8djk720c44odrmy")).await?;
 
+    // let _: Option<PersonRecord> = database
+    //     .update(("person", "tlken2pf2ywqpr68bbvp"))
+    //     .merge(json!({ "age": 12 }))
+    //     .await?;
+    
     // let update_person: Option<PersonRecord> = db
     //     .update(("person", "tydai3nqc06gbmb9hxiz"))
     //     .merge(UpdateAge { age: 31 }).await?;
